@@ -12,6 +12,7 @@ import { FavoriteModule } from './modules/favorite.module';
         database: 'database.sqlite',
         entities: [FavoriteOrmEntity],
         synchronize: true,
+        busyTimeout: 3000,
       }
     ),
     FavoriteModule,

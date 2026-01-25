@@ -14,6 +14,7 @@ export class FavoriteRepositoryImpl implements FavoriteRepository {
   ) {}
 
   async add(favorite: Favorite): Promise<void> {
+    console.log('Saving favorite', favorite.userId, favorite.propertyId);
     await this.favoriteRepository.save(favorite);
   }
 
