@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Delete, Get, Param } from '@nestjs/common';
+import { Controller, Post, Body, Delete, Get, Query } from '@nestjs/common';
 import { FavoriteService } from 'src/application/favorite/favorite.service';
 import { AddFavoriteDto, RemoveFavoriteDto, ListFavoriteDto } from './favorite.dto';
 
@@ -21,7 +21,7 @@ export class FavoriteController {
   }
 
   @Get()
-  async getFavorites(@Body() dto: ListFavoriteDto) {
-    return this.favoriteService.list(dto.userId);
+  async getFavorites(@Query('userId') userId: string) {
+    return this.favoriteService.list(userId);
   }
 }
